@@ -1,39 +1,48 @@
-use std::time::Duration;
-
 use anyhow::Result;
+use tokio::task::JoinHandle;
+use tokio_util::sync::CancellationToken;
 use tracing::info;
 
 use crate::service::{ActivityService, power::PowerService};
 
 pub struct Daemon {
-    activity: ActivityService,
-    power: PowerService,
+    shutdown: CancellationToken,
 }
 
 impl Daemon {
     pub async fn new() -> Result<Self> {
         Ok(Self {
-            activity: ActivityService::new(),
-            power: PowerService::new(),
+            shutdown: CancellationToken::new(),
         })
     }
 
-    pub async fn run(mut self) -> Result<()> {
+    pub async fn run(self) -> Result<()> {
         info!("tempo daemon started");
-        let mut interval = tokio::time::interval(std::time::Duration::from_secs(1));
-        loop {
-            tokio::select! {
-                _ = interval.tick() => {
-                    self.activity.tick();
-                    self.power.poll();
-                }
-                _ = tokio::signal::ctrl_c() => {
-                    info!("shutdown");
-                    break;
-                }
-            }
+        let shutdown = self.shutdown.clone();
+
+        // Ctrl-C监听
+        let signal_task: JoinHandle<()> = tokio::spawn(async move {
+            tokio::signal::ctrl_c().await.expect("failed ctrl-c");
+            info!("shutdown signal received");
+            shutdown.cancel();
+        });
+
+        // 启动服务
+        let activity_task = tokio::spawn(ActivityService::new().run(self.shutdown.clone()));
+        let power_task = tokio::spawn(PowerService::new().run(self.shutdown.clone()));
+
+        // 等待退出
+        tokio::select! {
+            _ = activity_task => {},
+            _ = power_task => {},
+            _ = signal_task => {},
         }
 
+        // 通知所有service停止
+        self.shutdown.cancel();
+
+        info!("waiting services shutdown");
+        info!("tempo daemon stopped");
         Ok(())
     }
 }

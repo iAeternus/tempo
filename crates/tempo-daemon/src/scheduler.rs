@@ -1,16 +1,35 @@
-use std::time::Duration;
+use std::{future::Future, time::Duration};
 
-pub struct Scheduler;
+use anyhow::Result;
+use tokio::time::{Interval, interval};
+use tokio_util::sync::CancellationToken;
+
+pub struct Scheduler {
+    interval: Interval,
+}
 
 impl Scheduler {
-    pub async fn run<F>(mut tick: F)
-    where
-        F: FnMut() + Send + 'static,
-    {
-        let mut interval = tokio::time::interval(Duration::from_secs(1));
-        loop {
-            interval.tick().await;
-            tick()
+    pub fn new(period: Duration) -> Self {
+        Self {
+            interval: interval(period),
         }
+    }
+
+    pub async fn run<F, Fut>(mut self, shutdown: CancellationToken, mut task: F) -> Result<()>
+    where
+        F: FnMut() -> Fut + Send,
+        Fut: Future<Output = Result<()>> + Send,
+    {
+        loop {
+            tokio::select! {
+                _ = self.interval.tick() => task().await?,
+                _ = shutdown.cancelled() => {
+                    tracing::info!("scheduler shutdown");
+                    break;
+                }
+            }
+        }
+
+        Ok(())
     }
 }
