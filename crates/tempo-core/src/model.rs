@@ -7,6 +7,12 @@ pub struct AppRecord {
     pub title: String,
 }
 
+impl AppRecord {
+    pub fn new(name: String, title: String) -> Self {
+        Self { name, title }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ActivityRecord {
     pub app: AppRecord,

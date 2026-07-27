@@ -1,7 +1,7 @@
 pub mod model;
-pub mod provider;
+pub mod sys;
 pub mod tracker;
 
 pub use model::{ActivityRecord, AppRecord};
-pub use provider::ActivityProvider;
+pub use sys::{ActivityProvider, PowerEvent, PowerEventProvider};
 pub use tracker::Tracker;

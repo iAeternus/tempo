@@ -8,7 +8,7 @@ homepage = "https://github.com/iAeternus"
 
 [workspace]
 resolver = "3"
-members = ["crates/tempo-core"]
+members = ["crates/tempo-core", "crates/tempo-platform"]
 
 [workspace.dependencies]
 serde = { version = "1.0.228", features = ["derive"] }
