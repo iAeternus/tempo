@@ -1,6 +1,6 @@
 use crate::model::AppRecord;
 
-pub trait ActivityProvider {
+pub trait ActivityProvider: Send + Sync {
     /// 获取当前活动窗口
     fn current_application(&self) -> Option<AppRecord>;
 

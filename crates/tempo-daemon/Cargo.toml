@@ -1,0 +1,22 @@
+[package]
+name = "tempo-daemon"
+version = "0.1.0"
+authors.workspace = true
+description.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+tempo-core = { version = "0.1.0", path = "../tempo-core" }
+tempo-platform = { version = "0.1.0", path = "../tempo-platform" }
+anyhow = "1.0.104"
+tokio = { version = "1.53.1", features = [
+    "macros",
+    "rt-multi-thread",
+    "signal",
+    "time",
+] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"

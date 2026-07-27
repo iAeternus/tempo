@@ -1,0 +1,15 @@
+pub mod activity;
+pub mod power;
+
+pub use activity::ActivityService;
+
+
+use anyhow::Result;
+
+pub trait Service: Send {
+    /// 启动服务
+    fn start(&mut self) -> Result<()>;
+
+    /// 停止服务
+    fn stop(&mut self) -> Result<()>;
+}
