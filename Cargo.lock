@@ -24,6 +24,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
+name = "async-trait"
+version = "0.1.91"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ae36dc4177970ef04fde5178d3e2429882def40e57a451f919c098f72baa6cec"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.3",
+]
+
+[[package]]
 name = "atoi"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1289,6 +1300,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "tempo-cli"
+version = "0.1.0"
+
+[[package]]
 name = "tempo-core"
 version = "0.1.0"
 dependencies = [
@@ -1304,9 +1319,11 @@ dependencies = [
  "anyhow",
  "chrono",
  "directories",
+ "serde_json",
  "sqlx",
  "tempo-core",
  "tempo-platform",
+ "tempo-protocol",
  "tokio",
  "tokio-util",
  "tracing",
@@ -1314,11 +1331,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "tempo-ipc"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "serde",
+ "serde_json",
+ "tempo-protocol",
+]
+
+[[package]]
 name = "tempo-platform"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "async-trait",
+ "serde_json",
  "tempo-core",
+ "tempo-ipc",
+ "tempo-protocol",
+ "tokio",
  "windows",
+]
+
+[[package]]
+name = "tempo-protocol"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tempo-core",
 ]
 
 [[package]]

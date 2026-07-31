@@ -1,0 +1,16 @@
+[package]
+name = "tempo-ipc"
+version = "0.1.0"
+authors.workspace = true
+description.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+tempo-protocol = { version = "0.1.0", path = "../tempo-protocol" }
+async-trait = "0.1.91"
+anyhow = "1.0.104"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"

@@ -10,6 +10,12 @@ homepage.workspace = true
 
 [dependencies]
 tempo-core = { version = "0.1.0", path = "../tempo-core" }
+tempo-ipc = { version = "0.1.0", path = "../tempo-ipc" }
+tempo-protocol = { version = "0.1.0", path = "../tempo-protocol" }
+anyhow = "1.0.104"
+async-trait = "0.1.91"
+tokio = "1.53.1"
+serde_json = "1.0.150"
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62.2", features = [
@@ -20,4 +26,5 @@ windows = { version = "0.62.2", features = [
     "Win32_System_ProcessStatus",
     "Win32_System_Power",
     "Win32_System_SystemInformation",
+    "Win32_System_Pipes",
 ] }

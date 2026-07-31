@@ -14,7 +14,7 @@ use windows::Win32::{
     },
 };
 
-use crate::windows::handle::ProcessHandle;
+use crate::provider::windows::handle::ProcessHandle;
 
 pub struct WindowsActivityProvider;
 

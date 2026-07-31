@@ -8,7 +8,7 @@ impl PlatformActivityProvider {
     pub fn new() -> Self {
         #[cfg(windows)]
         {
-            use crate::windows::activity::WindowsActivityProvider;
+            use crate::provider::windows::activity::WindowsActivityProvider;
 
             Self {
                 inner: Box::new(WindowsActivityProvider),
@@ -35,7 +35,7 @@ impl PlatformPowerProvider {
     pub fn new() -> Self {
         #[cfg(windows)]
         {
-            use crate::windows::power::WindowsPowerEventProvider;
+            use crate::provider::windows::power::WindowsPowerEventProvider;
 
             Self {
                 inner: Box::new(WindowsPowerEventProvider::new()),
