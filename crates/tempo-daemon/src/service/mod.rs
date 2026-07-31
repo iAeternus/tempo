@@ -6,6 +6,7 @@ pub use activity::ActivityService;
 
 use anyhow::Result;
 
+#[allow(dead_code)]
 pub trait Service: Send {
     /// 启动服务
     fn start(&mut self) -> Result<()>;
