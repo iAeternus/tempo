@@ -6,9 +6,13 @@ use chrono::{DateTime, Duration, Local, NaiveDate, Timelike};
 /// 2026-07-31
 /// =>
 /// 2026-07-31 00:00:00 +08:00
+///
+/// # Panics
+/// `and_hms_opt(0,0,0)` 对任意有效日期总是成功；
+/// `LocalResult::unwrap()` 仅在 DST gap 恰好发生于午夜时 panic（极罕见）。
 pub fn day_start(date: NaiveDate) -> DateTime<Local> {
     date.and_hms_opt(0, 0, 0)
-        .unwrap()
+        .expect("00:00:00 is always a valid clock time")
         .and_local_timezone(Local)
         .unwrap()
 }
@@ -35,11 +39,15 @@ pub fn today() -> NaiveDate {
 /// 例如:
 /// 10:23:30 -> 11:00:00
 /// 23:40:00 -> 次日00:00:00
+///
+/// # Panics
+/// `and_hms_opt` 对 `hour∈[0,23]` 总是成功；
+/// `LocalResult::unwrap()` 仅在 DST gap 恰好发生于整点时 panic（极罕见）。
 pub fn next_hour(time: DateTime<Local>) -> DateTime<Local> {
     let hour_start = time
         .date_naive()
         .and_hms_opt(time.hour(), 0, 0)
-        .unwrap()
+        .expect("hour:min:sec with valid hour is always constructible")
         .and_local_timezone(Local)
         .unwrap();
 

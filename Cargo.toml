@@ -8,4 +8,4 @@ homepage = "https://github.com/iAeternus"
 
 [workspace]
 resolver = "3"
-members = ["crates/tempo-cli","crates/tempo-core", "crates/tempo-daemon", "crates/tempo-ipc", "crates/tempo-platform", "crates/tempo-protocol"]
+members = ["crates/tempo-cli", "crates/tempo-core", "crates/tempo-daemon", "crates/tempo-platform"]

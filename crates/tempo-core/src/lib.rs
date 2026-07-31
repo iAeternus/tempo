@@ -1,4 +1,6 @@
+pub mod ipc;
 pub mod model;
+pub mod protocol;
 pub mod sys;
 pub mod tracker;
 

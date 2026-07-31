@@ -1,11 +1,15 @@
-#[cfg(windows)]
-pub mod windows;
+#[cfg(target_os = "windows")]
+mod windows;
+#[cfg(target_os = "linux")]
+pub mod linux;
 
-use tempo_ipc::IpcClient;
+#[cfg(target_os = "windows")]
+pub use windows::client::WindowsIpcClient as PlatformIpcClient;
+#[cfg(target_os = "linux")]
+pub use linux::client::LinuxIpcClient as PlatformIpcClient;
 
-pub fn create_client() -> Box<dyn IpcClient> {
-    #[cfg(windows)]
-    {
-        Box::new(windows::WindowsIpcClient::new())
-    }
-}
+// IPC Server — implemented in Phase 4
+#[cfg(target_os = "windows")]
+pub use windows::server::WindowsIpcServer as PlatformIpcServer;
+#[cfg(target_os = "linux")]
+pub use linux::server::LinuxIpcServer as PlatformIpcServer;

@@ -17,6 +17,7 @@ impl WindowsPowerEventProvider {
     }
 
     /// Windows消息回调入口，由Windows窗口过程调用
+    #[allow(dead_code)]
     pub fn handle_power_message(&self, event: u32) {
         let power_event = match event {
             // PBT_APMSUSPEND

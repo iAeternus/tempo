@@ -1,7 +1,7 @@
 use anyhow::Result;
 use async_trait::async_trait;
-use tempo_ipc::IpcClient;
-use tempo_protocol::{Request, Response};
+use tempo_core::ipc::IpcClient;
+use tempo_core::protocol::{Request, Response};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::windows::named_pipe::ClientOptions,
@@ -16,6 +16,12 @@ impl WindowsIpcClient {
         Self {
             pipe: r"\\.\pipe\tempo".into(),
         }
+    }
+}
+
+impl Default for WindowsIpcClient {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

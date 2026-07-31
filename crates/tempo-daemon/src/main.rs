@@ -1,4 +1,5 @@
 mod daemon;
+mod handler;
 mod scheduler;
 mod service;
 mod storage;

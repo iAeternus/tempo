@@ -1,6 +1,8 @@
-pub mod provider;
+mod platform;
 
-#[cfg(windows)]
-pub mod windows;
+#[cfg(target_os = "windows")]
+mod windows;
+#[cfg(target_os = "linux")]
+mod linux;
 
-pub use provider::*;
+pub use platform::*;

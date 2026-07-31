@@ -2,11 +2,11 @@ use std::collections::HashMap;
 
 use anyhow::Result;
 use chrono::{DateTime, Duration, Local, NaiveDate};
+use tempo_core::protocol::{AppUsageDto, DailyStatDto};
 use tempo_core::ActivityRecord;
 
 use crate::{storage::Storage, utils};
 
-#[allow(dead_code)]
 #[derive(Debug)]
 pub struct AppUsage {
     pub app_name: String,
@@ -16,7 +16,6 @@ pub struct AppUsage {
     pub percentage: f64,
 }
 
-#[allow(dead_code)]
 #[derive(Debug)]
 pub struct HourUsage {
     /// 0-23
@@ -25,7 +24,6 @@ pub struct HourUsage {
     pub duration: u32,
 }
 
-#[allow(dead_code)]
 #[derive(Debug)]
 pub struct DailyStat {
     pub date: NaiveDate,
@@ -37,11 +35,11 @@ pub struct DailyStat {
     pub histogram: Vec<HourUsage>,
 }
 
+#[derive(Clone)]
 pub struct StatService {
     storage: Storage,
 }
 
-#[allow(dead_code)]
 impl StatService {
     pub fn new(storage: Storage) -> Self {
         Self { storage }
@@ -101,7 +99,7 @@ impl StatService {
             })
             .collect::<Vec<_>>();
 
-        result.sort_by(|a, b| b.duration.cmp(&a.duration));
+        result.sort_by_key(|b| std::cmp::Reverse(b.duration));
         result
     }
 
@@ -122,5 +120,22 @@ impl StatService {
                 duration: duration as u32,
             })
             .collect()
+    }
+}
+
+impl From<DailyStat> for DailyStatDto {
+    fn from(stat: DailyStat) -> Self {
+        DailyStatDto {
+            date: stat.date.format("%Y-%m-%d").to_string(),
+            total_seconds: stat.total_seconds,
+            apps: stat
+                .apps
+                .into_iter()
+                .map(|a| AppUsageDto {
+                    name: a.app_name,
+                    seconds: a.duration,
+                })
+                .collect(),
+        }
     }
 }

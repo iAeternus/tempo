@@ -23,7 +23,7 @@ impl ActivityProvider for WindowsActivityProvider {
         unsafe {
             // 获取窗口句柄
             let hwnd = GetForegroundWindow();
-            if hwnd.0 == std::ptr::null_mut() {
+            if hwnd.0.is_null() {
                 return None;
             }
 

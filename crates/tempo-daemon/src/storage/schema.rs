@@ -22,6 +22,9 @@ impl From<ActivityRow> for ActivityRecord {
 
 fn parse_time(value: i64) -> DateTime<Local> {
     DateTime::from_timestamp(value, 0)
-        .unwrap()
+        .unwrap_or_else(|| {
+            tracing::warn!(timestamp = value, "timestamp out of valid range, using epoch");
+            DateTime::UNIX_EPOCH
+        })
         .with_timezone(&Local)
 }

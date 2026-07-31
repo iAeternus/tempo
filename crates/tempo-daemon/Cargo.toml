@@ -11,8 +11,8 @@ homepage.workspace = true
 [dependencies]
 tempo-core = { version = "0.1.0", path = "../tempo-core" }
 tempo-platform = { version = "0.1.0", path = "../tempo-platform" }
-tempo-protocol = { version = "0.1.0", path = "../tempo-protocol" }
 anyhow = "1.0.104"
+async-trait = "0.1.91"
 tokio = { version = "1.53.1", features = [
     "macros",
     "rt-multi-thread",

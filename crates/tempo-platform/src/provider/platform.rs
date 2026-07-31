@@ -6,7 +6,7 @@ pub struct PlatformActivityProvider {
 
 impl PlatformActivityProvider {
     pub fn new() -> Self {
-        #[cfg(windows)]
+        #[cfg(target_os = "windows")]
         {
             use crate::provider::windows::activity::WindowsActivityProvider;
 
@@ -14,6 +14,24 @@ impl PlatformActivityProvider {
                 inner: Box::new(WindowsActivityProvider),
             }
         }
+        #[cfg(target_os = "linux")]
+        {
+            use crate::provider::linux::activity::LinuxActivityProvider;
+
+            Self {
+                inner: Box::new(LinuxActivityProvider::new()),
+            }
+        }
+        #[cfg(not(any(target_os = "windows", target_os = "linux")))]
+        {
+            compile_error!("tempo-platform: unsupported target OS");
+        }
+    }
+}
+
+impl Default for PlatformActivityProvider {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -33,7 +51,7 @@ pub struct PlatformPowerProvider {
 
 impl PlatformPowerProvider {
     pub fn new() -> Self {
-        #[cfg(windows)]
+        #[cfg(target_os = "windows")]
         {
             use crate::provider::windows::power::WindowsPowerEventProvider;
 
@@ -41,6 +59,24 @@ impl PlatformPowerProvider {
                 inner: Box::new(WindowsPowerEventProvider::new()),
             }
         }
+        #[cfg(target_os = "linux")]
+        {
+            use crate::provider::linux::power::LinuxPowerEventProvider;
+
+            Self {
+                inner: Box::new(LinuxPowerEventProvider::new()),
+            }
+        }
+        #[cfg(not(any(target_os = "windows", target_os = "linux")))]
+        {
+            compile_error!("tempo-platform: unsupported target OS");
+        }
+    }
+}
+
+impl Default for PlatformPowerProvider {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
