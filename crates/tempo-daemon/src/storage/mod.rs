@@ -48,8 +48,8 @@ impl Storage {
             "#,
             record.app.name,
             record.app.title,
-            record.start.to_rfc3339(),
-            record.end.to_rfc3339(),
+            record.start.timestamp(),
+            record.end.timestamp(),
             duration,
         )
         .execute(&self.pool)

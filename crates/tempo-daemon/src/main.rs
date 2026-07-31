@@ -2,6 +2,7 @@ mod daemon;
 mod scheduler;
 mod service;
 mod storage;
+mod utils;
 
 use anyhow::Result;
 
