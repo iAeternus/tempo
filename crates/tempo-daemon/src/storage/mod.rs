@@ -21,8 +21,9 @@ impl Storage {
     pub async fn new() -> Result<Self> {
         let path = database_path()?;
         if let Some(parent) = path.parent() {
-            tokio::fs::create_dir_all(parent).await
-                .with_context(|| format!("failed to create data directory: {}", parent.display()))?;
+            tokio::fs::create_dir_all(parent).await.with_context(|| {
+                format!("failed to create data directory: {}", parent.display())
+            })?;
         }
 
         let pool = SqlitePoolOptions::new()

@@ -1,2 +1,2 @@
-pub mod provider;
 pub mod ipc;
+pub mod provider;

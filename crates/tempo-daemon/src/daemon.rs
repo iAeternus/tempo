@@ -9,8 +9,8 @@ use crate::{
     service::{activity::ActivityService, power::PowerService, stat::StatService},
     storage::Storage,
 };
-use tempo_platform::ipc::PlatformIpcServer;
 use tempo_core::ipc::IpcServer;
+use tempo_platform::ipc::PlatformIpcServer;
 
 pub struct Daemon {
     shutdown: CancellationToken,
@@ -51,13 +51,11 @@ impl Daemon {
         let handler = Arc::new(DaemonRequestHandler::new(stat_service.clone()));
         let ipc_server = PlatformIpcServer::new(handler);
         let ipc_shutdown = shutdown.clone();
-        let ipc_handle =
-            tokio::spawn(async move { ipc_server.run(ipc_shutdown).await });
+        let ipc_handle = tokio::spawn(async move { ipc_server.run(ipc_shutdown).await });
 
         // Activity Service — 1s sampling
-        let activity_handle = tokio::spawn(
-            ActivityService::new(storage.clone()).run(shutdown.clone()),
-        );
+        let activity_handle =
+            tokio::spawn(ActivityService::new(storage.clone()).run(shutdown.clone()));
 
         // Power Service — 5s polling, persists to DB
         let power_handle = tokio::spawn(PowerService::new(storage).run(shutdown.clone()));

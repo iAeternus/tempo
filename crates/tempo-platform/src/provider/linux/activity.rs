@@ -61,14 +61,7 @@ impl ActivityProvider for LinuxActivityProvider {
 
         // 1. Get active window via _NET_ACTIVE_WINDOW
         let active = conn
-            .get_property(
-                false,
-                root,
-                self.net_active_window,
-                AtomEnum::WINDOW,
-                0,
-                1,
-            )
+            .get_property(false, root, self.net_active_window, AtomEnum::WINDOW, 0, 1)
             .ok()?
             .reply()
             .ok()?;
@@ -92,17 +85,10 @@ impl ActivityProvider for LinuxActivityProvider {
             .map(|r| String::from_utf8_lossy(&r.value).to_string())
             .or_else(|| {
                 // Fallback: WM_NAME
-                conn.get_property(
-                    false,
-                    window,
-                    AtomEnum::WM_NAME,
-                    AtomEnum::STRING,
-                    0,
-                    512,
-                )
-                .ok()
-                .and_then(|r| r.reply().ok())
-                .map(|r| String::from_utf8_lossy(&r.value).to_string())
+                conn.get_property(false, window, AtomEnum::WM_NAME, AtomEnum::STRING, 0, 512)
+                    .ok()
+                    .and_then(|r| r.reply().ok())
+                    .map(|r| String::from_utf8_lossy(&r.value).to_string())
             })
             .unwrap_or_default();
 
@@ -122,9 +108,7 @@ impl ActivityProvider for LinuxActivityProvider {
 
         // 4. Get process name from /proc/<pid>/comm
         let name = pid
-            .and_then(|p| {
-                std::fs::read_to_string(format!("/proc/{}/comm", p)).ok()
-            })
+            .and_then(|p| std::fs::read_to_string(format!("/proc/{}/comm", p)).ok())
             .map(|s| s.trim().to_string())
             .unwrap_or_else(|| "unknown".to_string());
 

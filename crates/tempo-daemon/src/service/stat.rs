@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use anyhow::Result;
 use chrono::{DateTime, Duration, Local, NaiveDate};
-use tempo_core::protocol::{AppUsageDto, DailyStatDto};
 use tempo_core::ActivityRecord;
+use tempo_core::protocol::{AppUsageDto, DailyStatDto};
 
 use crate::{storage::Storage, utils};
 

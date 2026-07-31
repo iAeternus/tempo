@@ -45,10 +45,7 @@ impl PowerEventProvider for LinuxPowerEventProvider {
         // Normal uptime increases ~5s between polls (5s interval).
         // If diff > 30s, the system must have been suspended.
         if diff > 30.0 {
-            tracing::info!(
-                uptime_gap = diff,
-                "detected system wake (uptime gap > 30s)"
-            );
+            tracing::info!(uptime_gap = diff, "detected system wake (uptime gap > 30s)");
             return Some(PowerEvent::Wake);
         }
 
@@ -59,11 +56,7 @@ impl PowerEventProvider for LinuxPowerEventProvider {
 /// 读取系统运行时间（秒）
 fn read_uptime() -> Option<f64> {
     let content = std::fs::read_to_string("/proc/uptime").ok()?;
-    content
-        .split_whitespace()
-        .next()?
-        .parse::<f64>()
-        .ok()
+    content.split_whitespace().next()?.parse::<f64>().ok()
 }
 
 #[cfg(test)]
