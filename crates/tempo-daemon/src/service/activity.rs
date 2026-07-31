@@ -1,39 +1,53 @@
-use std::time::Duration;
+use std::{sync::Arc, time::Duration};
 
 use anyhow::Result;
 use tempo_core::Tracker;
 use tempo_platform::provider::PlatformActivityProvider;
+use tokio::sync::Mutex;
 use tokio_util::sync::CancellationToken;
-use tracing::info;
 
-use crate::scheduler::Scheduler;
+use crate::{scheduler::Scheduler, storage::Storage};
 
 pub struct ActivityService {
-    tracker: Tracker<PlatformActivityProvider>,
+    tracker: Arc<Mutex<Tracker<PlatformActivityProvider>>>,
+    storage: Storage,
 }
 
 impl ActivityService {
-    pub fn new() -> Self {
+    pub fn new(storage: Storage) -> Self {
         Self {
-            tracker: Tracker::new(PlatformActivityProvider::new()),
+            tracker: Arc::new(Mutex::new(Tracker::new(PlatformActivityProvider::new()))),
+            storage,
         }
     }
 
-    pub fn tick(&mut self) {
-        if let Some(record) = self.tracker.tick() {
-            info!(?record, "activity changed");
+    pub async fn tick(&self) -> Result<()> {
+        let record = {
+            let mut tracker = self.tracker.lock().await;
+            tracker.tick()
+        };
+
+        if let Some(record) = record {
+            tracing::info!(?record, "activity changed");
+            self.storage.save_activity(&record).await?;
         }
+
+        Ok(())
     }
 
-    pub async fn run(mut self, shutdown: CancellationToken) -> Result<()> {
+    pub async fn run(self, shutdown: CancellationToken) -> Result<()> {
         tracing::info!("activity service started");
+        let service = Arc::new(self);
         Scheduler::new(Duration::from_secs(1))
-            .run(shutdown, move || {
-                self.tick();
-                async { Ok(()) }
+            .run(shutdown, {
+                let service = service.clone();
+                move || {
+                    let service = service.clone();
+                    async move { service.tick().await }
+                }
             })
             .await?;
-        tracing::info!("activity service stopped");
+
         Ok(())
     }
 }

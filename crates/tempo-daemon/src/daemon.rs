@@ -3,16 +3,21 @@ use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
 use tracing::info;
 
-use crate::service::{ActivityService, power::PowerService};
+use crate::{
+    service::{ActivityService, power::PowerService},
+    storage::Storage,
+};
 
 pub struct Daemon {
     shutdown: CancellationToken,
+    storage: Storage,
 }
 
 impl Daemon {
     pub async fn new() -> Result<Self> {
         Ok(Self {
             shutdown: CancellationToken::new(),
+            storage: Storage::new().await?,
         })
     }
 
@@ -27,8 +32,11 @@ impl Daemon {
             shutdown.cancel();
         });
 
+        let activity_storage = self.storage.clone();
+
         // 启动服务
-        let activity_task = tokio::spawn(ActivityService::new().run(self.shutdown.clone()));
+        let activity_task =
+            tokio::spawn(ActivityService::new(activity_storage).run(self.shutdown.clone()));
         let power_task = tokio::spawn(PowerService::new().run(self.shutdown.clone()));
 
         // 等待退出

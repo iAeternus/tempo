@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            SELECT app_name, title, start_time, end_time, duration\n            FROM activity_records\n            WHERE start_time >= ? AND end_time <= ?\n            ORDER BY start_time ASC\n            ",
+  "describe": {
+    "columns": [
+      {
+        "name": "app_name",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "activity_records",
+            "name": "app_name"
+          }
+        }
+      },
+      {
+        "name": "title",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "activity_records",
+            "name": "title"
+          }
+        }
+      },
+      {
+        "name": "start_time",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "activity_records",
+            "name": "start_time"
+          }
+        }
+      },
+      {
+        "name": "end_time",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "activity_records",
+            "name": "end_time"
+          }
+        }
+      },
+      {
+        "name": "duration",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "activity_records",
+            "name": "duration"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a6a2b3c21ab6f4f74af1225c97ee92705b8797ed54dd1b569dabe368e08184a1"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            INSERT INTO activity_records(app_name, title, start_time, end_time, duration)\n            VALUES (?, ?, ?, ?, ?)\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 5
+    },
+    "nullable": []
+  },
+  "hash": "2b1e002a6654ca4679f670b429d65d43e81fa3a6c58bcc50fbf8851ad953631e"
+}
