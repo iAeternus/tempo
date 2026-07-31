@@ -18,6 +18,12 @@ use crate::provider::windows::handle::ProcessHandle;
 
 pub struct WindowsActivityProvider;
 
+impl WindowsActivityProvider {
+    pub fn new() -> Self {
+        Self
+    }
+}
+
 impl ActivityProvider for WindowsActivityProvider {
     fn current_application(&self) -> Option<AppRecord> {
         unsafe {
